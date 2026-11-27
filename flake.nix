@@ -8,6 +8,14 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       inherit (pkgs) lib;
+      gstPluginPath = lib.makeSearchPath "lib/gstreamer-1.0" (with pkgs.gst_all_1; [
+        gstreamer
+        gst-plugins-base
+        gst-plugins-good
+        gst-plugins-bad
+        gst-libav
+        pkgs.cargo-tauri.gst-plugin
+      ]);
       semantra = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "semantra";
         version = "0.3.0";
@@ -58,8 +66,10 @@
           gappsWrapperArgs+=(
             --set-default SEMANTRA_FFMPEG "$out/libexec/ffmpeg"
             --set-default SEMANTRA_ORT_EP cpu
+            --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${gstPluginPath}"
             --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ pkgs.vulkan-loader ]}"
             --prefix PATH : "${lib.makeBinPath [ pkgs.xdg-utils ]}"
+            --prefix WEBKIT_GST_ALLOWED_URI_PROTOCOLS : asset
           )
         '';
 
