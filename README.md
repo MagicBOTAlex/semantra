@@ -25,6 +25,9 @@ nix profile add 'git+ssh://git@github.com/MagicBOTAlex/semantra.git?ref=main#sem
 semantra
 ```
 
+The Nix package defaults to CPU inference. Launch with `SEMANTRA_ORT_EP=webgpu semantra`
+to opt in to WebGPU acceleration.
+
 ## Development
 
 (Note: The text that follows is A.I.-generated)

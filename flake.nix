@@ -57,6 +57,7 @@
         preFixup = ''
           gappsWrapperArgs+=(
             --set-default SEMANTRA_FFMPEG "$out/libexec/ffmpeg"
+            --set-default SEMANTRA_ORT_EP cpu
             --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ pkgs.vulkan-loader ]}"
             --prefix PATH : "${lib.makeBinPath [ pkgs.xdg-utils ]}"
           )
