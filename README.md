@@ -25,10 +25,6 @@ nix profile add 'git+ssh://git@github.com/MagicBOTAlex/semantra.git?ref=main#sem
 semantra
 ```
 
-On NixOS systems with both AMD and NVIDIA graphics, the `semantra-radv` flake package
-selects the Mesa RADV Vulkan driver for inference. Install `#semantra-radv` to use the
-AMD GPU if the NVIDIA driver fails to index media.
-
 ## Development
 
 (Note: The text that follows is A.I.-generated)

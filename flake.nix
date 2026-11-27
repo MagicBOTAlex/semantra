@@ -85,13 +85,6 @@
       packages.${system} = {
         inherit semantra;
         default = semantra;
-        semantra-radv = semantra.overrideAttrs (previous: {
-          preFixup = previous.preFixup + ''
-            gappsWrapperArgs+=(
-              --set-default VK_DRIVER_FILES /run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json
-            )
-          '';
-        });
       };
     };
 }
