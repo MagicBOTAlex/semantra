@@ -8,7 +8,7 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       inherit (pkgs) lib;
-      gstPluginPath = lib.makeSearchPath "lib/gstreamer-1.0" (with pkgs.gst_all_1; [
+      gstPluginPath = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" (with pkgs.gst_all_1; [
         gstreamer
         gst-plugins-base
         gst-plugins-good
