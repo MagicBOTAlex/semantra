@@ -16,6 +16,15 @@ open-source EmbeddingGemma2 model, which runs entirely locally on your machine.
 | Windows 10/11 (64-bit) | [**Semantra-Windows-x64-setup.exe**](https://github.com/freedmand/semantra/releases/latest/download/Semantra-Windows-x64-setup.exe) |
 | Linux (64-bit) | [**Semantra-Linux-x86_64.AppImage**](https://github.com/freedmand/semantra/releases/latest/download/Semantra-Linux-x86_64.AppImage) · [**.deb**](https://github.com/freedmand/semantra/releases/latest/download/Semantra-Linux-amd64.deb) |
 
+### NixOS (x86-64)
+
+The flake packages the upstream Linux release with its bundled embedding model.
+
+```sh
+nix profile add 'git+ssh://git@github.com/MagicBOTAlex/semantra.git?ref=main#semantra'
+semantra
+```
+
 ## Development
 
 (Note: The text that follows is A.I.-generated)
