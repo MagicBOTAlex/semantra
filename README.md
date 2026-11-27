@@ -25,8 +25,9 @@ nix profile add 'git+ssh://git@github.com/MagicBOTAlex/semantra.git?ref=main#sem
 semantra
 ```
 
-The Nix package defaults to CPU inference. Launch with `SEMANTRA_ORT_EP=webgpu semantra`
-to opt in to WebGPU acceleration.
+On NixOS systems with both AMD and NVIDIA graphics, the `semantra-radv` flake package
+selects the Mesa RADV Vulkan driver for inference. Install `#semantra-radv` to use the
+AMD GPU if the NVIDIA driver fails to index media.
 
 ## Development
 

@@ -65,10 +65,11 @@
         preFixup = ''
           gappsWrapperArgs+=(
             --set-default SEMANTRA_FFMPEG "$out/libexec/ffmpeg"
-            --set-default SEMANTRA_ORT_EP cpu
             --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${gstPluginPath}"
             --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ pkgs.vulkan-loader ]}"
             --prefix PATH : "${lib.makeBinPath [ pkgs.xdg-utils ]}"
+            --set-default WEBKIT_GST_DISABLE_GL_SINK 1
+            --set-default WEBKIT_GST_DMABUF_SINK_DISABLED 1
             --prefix WEBKIT_GST_ALLOWED_URI_PROTOCOLS : asset
           )
         '';
@@ -84,6 +85,13 @@
       packages.${system} = {
         inherit semantra;
         default = semantra;
+        semantra-radv = semantra.overrideAttrs (previous: {
+          preFixup = previous.preFixup + ''
+            gappsWrapperArgs+=(
+              --set-default VK_DRIVER_FILES /run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json
+            )
+          '';
+        });
       };
     };
 }
