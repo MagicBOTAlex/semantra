@@ -71,6 +71,10 @@
             --set-default WEBKIT_GST_DISABLE_GL_SINK 1
             --set-default WEBKIT_GST_DMABUF_SINK_DISABLED 1
             --prefix WEBKIT_GST_ALLOWED_URI_PROTOCOLS : asset
+            # WebKit's dmabuf renderer breaks KWin's explicit sync (wp_linux_drm_syncobj):
+            # "Error 71 (Protocol error) dispatching to Wayland display" right after the
+            # window is mapped. Falls back to the shared-memory path, which works.
+            --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1
           )
         '';
 
